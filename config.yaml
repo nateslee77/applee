@@ -1,0 +1,14 @@
+# Search targeting config. Edit freely.
+
+target_roles:
+  - software engineer intern
+  - swe intern
+  - software developer intern
+  - software engineering intern
+  - data analyst intern
+  - data science intern
+  - data analytics intern
+
+target_locations:
+  - los angeles
+  - remote

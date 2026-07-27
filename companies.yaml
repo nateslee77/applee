@@ -1,0 +1,29 @@
+# Target companies to pull job postings from.
+#
+# ats must be one of: greenhouse, lever, ashby
+# board_token is the company identifier used in that ATS's public API URL, e.g.:
+#   greenhouse: https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs
+#   lever:      https://api.lever.co/v0/postings/{board_token}
+#   ashby:      https://api.ashbyhq.com/posting-api/job-board/{board_token}
+#
+# To find a company's board_token, check its careers page URL — it's usually
+# the slug in the URL (e.g. jobs.lever.co/riotgames -> board_token: riotgames).
+#
+# Add or remove companies below without touching any code.
+
+companies:
+  - name: SpaceX
+    ats: greenhouse
+    board_token: spacex
+
+  - name: Stripe
+    ats: greenhouse
+    board_token: stripe
+
+  - name: Discord
+    ats: greenhouse
+    board_token: discord
+
+  - name: Riot Games
+    ats: lever
+    board_token: riotgames
