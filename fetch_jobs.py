@@ -30,6 +30,13 @@ def title_matches_target_roles(title: str, target_roles: list[str]) -> bool:
     return any(role.lower() in title_lower for role in target_roles)
 
 
+def location_matches_target_locations(location: str | None, target_locations: list[str]) -> bool:
+    if not location:
+        return False
+    location_lower = location.lower()
+    return any(loc.lower() in location_lower for loc in target_locations)
+
+
 def fetch_company_jobs(company: dict) -> list[dict]:
     ats = company["ats"]
     fetcher = FETCHERS.get(ats)
@@ -56,6 +63,7 @@ def main():
     companies = load_yaml("companies.yaml")["companies"]
     config = load_yaml("config.yaml")
     target_roles = config["target_roles"]
+    target_locations = config["target_locations"]
 
     db.init_db()
     conn = db.get_connection()
@@ -72,9 +80,13 @@ def main():
         postings = fetch_company_jobs(company)
         totals["fetched"] += len(postings)
 
-        matched = [p for p in postings if title_matches_target_roles(p["title"], target_roles)]
+        matched = [
+            p for p in postings
+            if title_matches_target_roles(p["title"], target_roles)
+            and location_matches_target_locations(p.get("location"), target_locations)
+        ]
         totals["matched"] += len(matched)
-        print(f"  fetched {len(postings)} postings, {len(matched)} match target roles")
+        print(f"  fetched {len(postings)} postings, {len(matched)} match target roles + location")
 
         for job in matched:
             if not job.get("url"):

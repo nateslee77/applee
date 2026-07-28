@@ -12,6 +12,7 @@
 # Add or remove companies below without touching any code.
 
 companies:
+  # -- confirmed working --
   - name: SpaceX
     ats: greenhouse
     board_token: spacex
@@ -24,6 +25,92 @@ companies:
     ats: greenhouse
     board_token: discord
 
+  # -- unverified, needs a real board_token (see note below) --
   - name: Riot Games
     ats: lever
     board_token: riotgames
+
+  # -- best-guess additions, NOT yet verified against live data.
+  # Some of these tokens will be wrong and 404 -- that's expected and fine,
+  # the script just skips them and tells you which ones to fix. To fix one:
+  # open the company's careers page, look at the URL, and copy the slug
+  # after boards.greenhouse.io/, jobs.lever.co/, or jobs.ashbyhq.com/.
+  - name: Notion
+    ats: greenhouse
+    board_token: notion
+
+  - name: Figma
+    ats: greenhouse
+    board_token: figma
+
+  - name: Airbnb
+    ats: greenhouse
+    board_token: airbnb
+
+  - name: DoorDash
+    ats: greenhouse
+    board_token: doordash
+
+  - name: Robinhood
+    ats: greenhouse
+    board_token: robinhood
+
+  - name: Plaid
+    ats: greenhouse
+    board_token: plaid
+
+  - name: Brex
+    ats: greenhouse
+    board_token: brex
+
+  - name: Ramp
+    ats: greenhouse
+    board_token: ramp
+
+  - name: Coinbase
+    ats: greenhouse
+    board_token: coinbase
+
+  - name: Reddit
+    ats: greenhouse
+    board_token: reddit
+
+  - name: Pinterest
+    ats: greenhouse
+    board_token: pinterest
+
+  - name: Asana
+    ats: greenhouse
+    board_token: asana
+
+  - name: Affirm
+    ats: greenhouse
+    board_token: affirm
+
+  - name: Databricks
+    ats: greenhouse
+    board_token: databricks
+
+  - name: Snap Inc
+    ats: greenhouse
+    board_token: snapinc
+
+  - name: Scale AI
+    ats: greenhouse
+    board_token: scaleai
+
+  - name: Rippling
+    ats: greenhouse
+    board_token: rippling
+
+  - name: Webflow
+    ats: greenhouse
+    board_token: webflow
+
+  - name: Vercel
+    ats: greenhouse
+    board_token: vercel
+
+  - name: Palantir
+    ats: lever
+    board_token: palantir

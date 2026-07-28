@@ -9,6 +9,19 @@ target_roles:
   - data science intern
   - data analytics intern
 
+# Substring match against the job's location field (case-insensitive).
+# Companies post LA-area roles under many different city names, not just
+# "Los Angeles" itself -- list the ones you'd actually accept. "remote" also
+# catches "Remote - US", "Remote - USA", etc.
 target_locations:
   - los angeles
+  - hawthorne        # SpaceX HQ
+  - el segundo
+  - santa monica
+  - culver city
+  - playa vista
+  - long beach
+  - pasadena
+  - burbank
+  - irvine
   - remote
