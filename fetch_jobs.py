@@ -25,9 +25,11 @@ def load_yaml(path: str) -> dict:
         return yaml.safe_load(f)
 
 
-def title_matches_target_roles(title: str, target_roles: list[str]) -> bool:
+def title_matches_target_roles(title: str, role_terms: list[str], intern_terms: list[str]) -> bool:
     title_lower = title.lower()
-    return any(role.lower() in title_lower for role in target_roles)
+    has_role = any(term.lower() in title_lower for term in role_terms)
+    has_intern = any(term.lower() in title_lower for term in intern_terms)
+    return has_role and has_intern
 
 
 def location_matches_target_locations(location: str | None, target_locations: list[str]) -> bool:
@@ -62,7 +64,8 @@ def fetch_company_jobs(company: dict) -> list[dict]:
 def main():
     companies = load_yaml("companies.yaml")["companies"]
     config = load_yaml("config.yaml")
-    target_roles = config["target_roles"]
+    role_terms = config["role_terms"]
+    intern_terms = config["intern_terms"]
     target_locations = config["target_locations"]
 
     db.init_db()
@@ -82,7 +85,7 @@ def main():
 
         matched = [
             p for p in postings
-            if title_matches_target_roles(p["title"], target_roles)
+            if title_matches_target_roles(p["title"], role_terms, intern_terms)
             and location_matches_target_locations(p.get("location"), target_locations)
         ]
         totals["matched"] += len(matched)

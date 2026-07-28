@@ -11,11 +11,13 @@ from fetch_jobs import fetch_company_jobs, load_yaml, title_matches_target_roles
 
 def main():
     companies = load_yaml("companies.yaml")["companies"]
-    target_roles = load_yaml("config.yaml")["target_roles"]
+    config = load_yaml("config.yaml")
+    role_terms = config["role_terms"]
+    intern_terms = config["intern_terms"]
 
     for company in companies:
         postings = fetch_company_jobs(company)
-        matched = [p for p in postings if title_matches_target_roles(p["title"], target_roles)]
+        matched = [p for p in postings if title_matches_target_roles(p["title"], role_terms, intern_terms)]
         for job in matched:
             print(f"{company['name']!r:20} title={job['title']!r:55} location={job.get('location')!r}")
 

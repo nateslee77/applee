@@ -10,7 +10,7 @@ def fetch(board_token: str) -> list[dict]:
     resp = requests.get(
         BASE_URL.format(token=board_token),
         params={"includeCompensation": "false"},
-        timeout=15,
+        timeout=30,
     )
     resp.raise_for_status()
     data = resp.json()

@@ -1,13 +1,25 @@
 # Search targeting config. Edit freely.
+#
+# A posting matches if its title contains at least one term from BOTH lists
+# below (any order, punctuation ignored) -- e.g. "Software Engineer, Intern"
+# and "University Intern - Software Engineering" both match even though
+# neither contains an exact "software engineer intern" phrase.
 
-target_roles:
-  - software engineer intern
-  - swe intern
-  - software developer intern
-  - software engineering intern
-  - data analyst intern
-  - data science intern
-  - data analytics intern
+role_terms:
+  - software engineer
+  - software engineering
+  - software developer
+  - swe
+  - data analyst
+  - data analytics
+  - data scientist
+  - data science
+
+intern_terms:
+  - intern
+  - internship
+  - co-op
+  - coop
 
 # Substring match against the job's location field (case-insensitive).
 # Companies post LA-area roles under many different city names, not just
@@ -25,3 +37,4 @@ target_locations:
   - burbank
   - irvine
   - remote
+  - flexible          # e.g. SpaceX "Flexible - Any SpaceX Site" -- could include LA, worth seeing
